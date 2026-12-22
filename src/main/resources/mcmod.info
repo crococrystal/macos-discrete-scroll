@@ -5,7 +5,7 @@
     "description": "Discrete scrolling for mice and trackpads on macOS.",
     "version": "${version}",
     "mcversion": "1.12.2",
-    "clientSideOnly": true,
+    "url": "https://github.com/crococrystal/macos-discrete-scroll",
     "authorList": ["crococrystal"]
   }
 ]

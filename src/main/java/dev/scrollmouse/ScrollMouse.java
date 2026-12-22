@@ -2,6 +2,8 @@ package dev.scrollmouse;
 
 import net.minecraftforge.fml.common.Mod;
 
+import java.util.function.DoubleUnaryOperator;
+
 @Mod(
         modid = "scrollmouse",
         name = "Discrete Scroll for macOS",
@@ -11,13 +13,16 @@ import net.minecraftforge.fml.common.Mod;
         acceptableRemoteVersions = "*"
 )
 public final class ScrollMouse {
-    private static final boolean MACOS = System.getProperty("os.name", "").startsWith("Mac");
+    private static final DoubleUnaryOperator WHEEL_HANDLER = wheelHandlerFor(System.getProperty("os.name", ""));
 
-    /** Convert each macOS wheel event independently, including reversals. */
     public static double wheelDelta(double delta) {
-        if (!MACOS) {
-            return delta;
+        return WHEEL_HANDLER.applyAsDouble(delta);
+    }
+
+    static DoubleUnaryOperator wheelHandlerFor(String osName) {
+        if (!osName.startsWith("Mac")) {
+            return DoubleUnaryOperator.identity();
         }
-        return Double.isFinite(delta) ? Math.signum(delta) : 0.0;
+        return delta -> Double.isFinite(delta) ? Math.signum(delta) : 0.0;
     }
 }
