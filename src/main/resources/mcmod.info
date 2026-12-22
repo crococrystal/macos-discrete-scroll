@@ -1,0 +1,11 @@
+[
+  {
+    "modid": "scrollmouse",
+    "name": "Discrete Scroll for macOS",
+    "description": "Discrete scrolling for mice and trackpads on macOS.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "clientSideOnly": true,
+    "authorList": ["crococrystal"]
+  }
+]

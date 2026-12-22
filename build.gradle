@@ -1,0 +1,35 @@
+plugins {
+    id 'java'
+}
+
+version = '1.0.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.cleanroommc.com' }
+    maven { url = 'https://maven.minecraftforge.net' }
+}
+
+// Only the loader annotations and runtime names are used. No game mappings needed.
+dependencies {
+    compileOnly 'com.cleanroommc:cleanroom:0.6.12-alpha:universal@jar'
+    compileOnly 'org.spongepowered:mixin:0.8.5@jar'
+    compileOnly 'org.ow2.asm:asm:9.9.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.0.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') { expand(version: inputs.properties.version) }
+}
+
+jar {
+    manifest.attributes('ModType': 'CRL', 'MixinConfigs': 'mixins.scrollmouse.json')
+}
